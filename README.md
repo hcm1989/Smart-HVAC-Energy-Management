@@ -5,6 +5,8 @@ Instituto Politécnico de Setúbal — Mestrado em Engenharia Eletrotécnica e d
 Orientador: Prof. Jorge Martins  
 Setembro de 2022
 
+![Architecture Diagram](images/architecture.svg)
+
 ## Overview
 
 This project presents a prototype of a **remote and intelligent energy management system** for HVAC (Heating, Ventilation and Air Conditioning) electrical boards.
