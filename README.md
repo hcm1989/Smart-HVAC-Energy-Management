@@ -64,12 +64,8 @@ The software is divided into two main parts that communicate asynchronously thro
 - **SQLite** database for storing historical consumption, events, and configuration
 - MQTT client that receives data from remote modules and publishes commands
 - **Modbus RTU** over **RS485** to read real-time power, voltage, current and energy from the energy meter
-- Business logic for:
-  - Load shedding based on power thresholds or priorities
-  - Time-based scheduling
-  - Temperature and occupancy-based decisions
-  - Alarm and fault detection
-- Touchscreen-friendly dashboard (HTML + CSS + JavaScript) for local use and remote access
+- Business logic for load management, scheduling and alarms
+- Touchscreen-friendly dashboard (HTML + CSS + JavaScript)
 
 ### Data Flow
 1. Sensors and energy meter → Remote Module / Central Unit
@@ -77,6 +73,37 @@ The software is divided into two main parts that communicate asynchronously thro
 3. Django backend processes, stores and applies control logic
 4. Dashboard displays real-time values and historical charts
 5. Commands (on/off, setpoints, priorities) are sent back through MQTT to the remote modules
+
+### Load Shedding & Control Logic
+The system implements intelligent load management with several strategies:
+
+- **Priority-based load shedding**: Each load (fans, units, pumps, etc.) has a configurable priority. When the total power exceeds a defined threshold, lower-priority loads are automatically switched off.
+- **Time-based scheduling**: Loads can be turned on/off according to daily/weekly schedules (e.g., reduce ventilation during night hours or weekends).
+- **Temperature & occupancy awareness**: Decisions can take into account temperature readings and door/window status (e.g., avoid cooling if windows are open).
+- **Threshold monitoring**: Real-time comparison of measured power against setpoints, with configurable hysteresis to avoid rapid cycling of contactors.
+- **Manual override**: Administrators can force loads on/off or change priorities through the dashboard.
+
+### Database Structure (SQLite)
+The central database stores both configuration and historical data:
+
+- **Loads / Devices**: Name, priority, current state, associated remote module, type (fan, unit, etc.)
+- **Setpoints & Thresholds**: Maximum power, temperature limits, scheduling rules
+- **Historical Measurements**: Timestamped power, voltage, current, energy, temperature and sensor states
+- **Events & Alarms**: Contactor operations, threshold violations, communication errors, manual overrides
+- **Users / Roles**: Basic authentication for administrator vs operator access
+
+This allows later analysis of energy consumption patterns, number of operations of each contactor, and fault diagnosis.
+
+### Dashboard
+The web interface (accessible locally on the Raspberry Pi touchscreen or remotely) provides:
+
+- **Real-time overview**: Current total power, status of all loads, temperature, door/window states
+- **Control panel**: Change setpoints, priorities, enable/disable schedules, force loads on/off
+- **Historical charts**: Consumption over time, temperature trends, operation counters
+- **Alarm view**: Recent events and active warnings
+- **Configuration**: Add/edit remote modules, loads and scheduling rules
+
+The frontend uses HTML, CSS and JavaScript (with JSON data from Django views/API) and is optimized for touchscreen use.
 
 ### Key Technologies
 
