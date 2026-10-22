@@ -5,8 +5,6 @@ Instituto Politécnico de Setúbal — Mestrado em Engenharia Eletrotécnica e d
 Orientador: Prof. Jorge Martins  
 Setembro de 2022
 
-![Architecture Diagram](images/architecture.svg)
-
 ## Overview
 
 This project presents a prototype of a **remote and intelligent energy management system** for HVAC (Heating, Ventilation and Air Conditioning) electrical boards.
@@ -21,6 +19,10 @@ The system replaces traditional manual and local control (mini-PLCs, physical sw
 - Easy maintenance and fault diagnosis
 
 The goal is to make HVAC boards more energy-efficient, cost-effective, and easier to maintain using Industry 4.0 principles.
+
+![Protótipo do Quadro AVAC](images/prototype.jpg)
+
+*Protótipo desenvolvido do sistema de gestão de energia em quadro AVAC.*
 
 ## System Architecture
 
@@ -38,6 +40,12 @@ The prototype consists of two main parts that communicate via Wi-Fi using the MQ
    - SQLite database for historical data
    - Intuitive dashboard for the end user and administrator
    - Displays real-time power, setpoints, priorities, status of fans/units, etc.
+
+![Diagrama de Blocos](images/block_diagram.jpg)
+
+*Diagrama de blocos do protótipo.*
+
+![Architecture Diagram](images/architecture.svg)
 
 ### Key Technologies
 
