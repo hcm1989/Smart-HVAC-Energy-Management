@@ -49,6 +49,10 @@ The prototype consists of two main parts that communicate via Wi-Fi using the MQ
 
 ## Software Architecture
 
+![Software Architecture](images/software_architecture.jpg)
+
+*Software architecture overview: Remote Module (ESP32-S2), MQTT communication, and Central Unit (Django + SQLite + Dashboard).*
+
 The software is divided into two main parts that communicate asynchronously through MQTT.
 
 ### Remote Module (ESP32-S2)
