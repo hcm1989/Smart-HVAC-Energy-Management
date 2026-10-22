@@ -45,7 +45,7 @@ The prototype consists of two main parts that communicate via Wi-Fi using the MQ
 
 *Diagrama de blocos do protótipo.*
 
-![Architecture Diagram](images/architecture.svg)
+![Architecture Diagram](https://raw.githubusercontent.com/hcm1989/Smart-HVAC-Energy-Management/main/images/architecture.svg)
 
 ### Key Technologies
 
