@@ -47,6 +47,37 @@ The prototype consists of two main parts that communicate via Wi-Fi using the MQ
 
 ![Architecture Diagram](images/architecture.png)
 
+## Software Architecture
+
+The software is divided into two main parts that communicate asynchronously through MQTT.
+
+### Remote Module (ESP32-S2)
+- Written in **C** (Arduino / ESP-IDF style)
+- MQTT client that publishes sensor data and subscribes to control commands
+- Reads digital inputs (door, window, status) and analog sensors (temperature via DHT11 or similar)
+- Controls relays and contactors via GPIO
+- Local fallback web server (SPIFFS) when the central unit is unavailable
+- Can run in Access Point or Station mode
+
+### Central Unit (Raspberry Pi)
+- **Django** web framework (Python) for the main application and REST endpoints
+- **SQLite** database for storing historical consumption, events, and configuration
+- MQTT client that receives data from remote modules and publishes commands
+- **Modbus RTU** over **RS485** to read real-time power, voltage, current and energy from the energy meter
+- Business logic for:
+  - Load shedding based on power thresholds or priorities
+  - Time-based scheduling
+  - Temperature and occupancy-based decisions
+  - Alarm and fault detection
+- Touchscreen-friendly dashboard (HTML + CSS + JavaScript) for local use and remote access
+
+### Data Flow
+1. Sensors and energy meter → Remote Module / Central Unit
+2. Data is published via MQTT
+3. Django backend processes, stores and applies control logic
+4. Dashboard displays real-time values and historical charts
+5. Commands (on/off, setpoints, priorities) are sent back through MQTT to the remote modules
+
 ### Key Technologies
 
 | Component          | Technologies                                      |
