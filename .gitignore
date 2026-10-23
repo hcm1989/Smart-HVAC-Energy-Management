@@ -1,0 +1,30 @@
+# Environment variables (contains secrets)
+.env
+
+# Certificates and private keys
+*.pem
+*.pfx
+*.key
+*.crt
+certs/
+certificates/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# OS
+.DS_Store
+Thumbs.db
