@@ -128,6 +128,29 @@ The frontend uses HTML, CSS and JavaScript (with JSON data from Django views/API
 - **Scalable**: Easy to add more remote modules
 - **Ecological**: Reduces need for physical switches and LED panels
 
+
+## Configuration & Certificates
+
+**Important:** Never commit real certificates or passwords to this repository.
+
+1. Copy the example file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit `.env` and set your real values:
+   ```env
+   CERT_PATH=/home/pi/certs/client.pem
+   CERT_PASSWORD=your_real_password
+   MQTT_BROKER=192.168.1.100
+   MQTT_PORT=8883
+   ```
+
+3. Place your certificate files outside the repository (or in a `certs/` folder that is ignored by Git).
+
+The application reads these values from environment variables at runtime.  
+The `.env` file and any certificate files are listed in `.gitignore` and will not be pushed to GitHub.
+
 ## Project Status
 
 This repository documents the academic prototype developed for the master's thesis *"Sistemas de Apoio à Gestão de Energia de um Quadro AVAC"*.
