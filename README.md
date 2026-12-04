@@ -1,57 +1,59 @@
 # Smart HVAC Energy Management System
 
 **Master's Thesis Project** by Hélder da Costa Mateus  
-Instituto Politécnico de Setúbal — Mestrado em Engenharia Eletrotécnica e de Computadores  
-Orientador: Prof. Jorge Martins  
-Setembro de 2022
+Polytechnic Institute of Setúbal — Master's Degree in Electrical and Computer Engineering  
+Supervisor: Prof. Jorge Martins  
+September 2022
 
 ## Overview
 
 This project presents a prototype of a **remote and intelligent energy management system** for HVAC (Heating, Ventilation and Air Conditioning) electrical boards.
 
-The system replaces traditional manual and local control (mini-PLCs, physical switches, LED panels) with a modern IoT architecture that enables:
+The system replaces traditional manual and local control methods (mini-PLCs, physical switches, LED panels) with a modern IoT architecture that enables:
 
 - Remote monitoring and control
 - Real-time energy consumption tracking
 - Data logging and historical analysis
 - Intelligent load management and load shedding
-- Temperature, door and window sensor integration
-- Easy maintenance and fault diagnosis
+- Integration of temperature, door, and window sensors
+- Simplified maintenance and fault diagnosis
 
-The goal is to make HVAC boards more energy-efficient, cost-effective, and easier to maintain using Industry 4.0 principles.
+The main goal is to make HVAC boards more energy-efficient, cost-effective, and easier to maintain by applying Industry 4.0 principles.
 
-![Protótipo do Quadro AVAC](images/prototype.jpg)
+![HVAC Board Prototype](images/prototype.jpg)
 
-*Protótipo desenvolvido do sistema de gestão de energia em quadro AVAC.*
+*Developed prototype of the energy management system installed in an HVAC electrical board.*
 
 ## System Architecture
 
-The prototype consists of two main parts that communicate via Wi-Fi using the MQTT protocol:
+The prototype consists of two main components that communicate over Wi-Fi using the MQTT protocol:
 
 1. **Remote Module** — based on **ESP32-S2**
    - Controls contactors and relays
-   - Reads digital and analog sensors (temperature, door, window, etc.)
-   - Can operate as Access Point or Station
-   - Fallback local web interface
+   - Reads digital and analog sensors (temperature, door status, window status, etc.)
+   - Can operate in Access Point or Station mode
+   - Includes a local fallback web interface
 
-2. **Central Unit** — based on **Raspberry Pi** + Touchscreen LCD
-   - Receives data from the energy meter via **RS485 / Modbus RTU**
-   - Central web application (Django)
-   - SQLite database for historical data
-   - Intuitive dashboard for the end user and administrator
-   - Displays real-time power, setpoints, priorities, status of fans/units, etc.
+2. **Central Unit** — based on **Raspberry Pi** with a touchscreen LCD
+   - Reads data from the energy meter via **RS485 / Modbus RTU**
+   - Hosts the main web application (Django)
+   - Uses SQLite for historical data storage
+   - Provides an intuitive dashboard for end users and administrators
+   - Displays real-time power, setpoints, priorities, and status of fans/units
 
-![Diagrama de Blocos](images/block_diagram.jpg)
+![Block Diagram](images/block_diagram.jpg)
 
-*Diagrama de blocos do protótipo.*
+*Block diagram of the prototype.*
 
 ![Architecture Diagram](images/architecture.png)
+
+*High-level system architecture.*
 
 ## Software Architecture
 
 ![Software Architecture](images/software_architecture.jpg)
 
-*Software architecture overview: Remote Module (ESP32-S2), MQTT communication, and Central Unit (Django + SQLite + Dashboard).*
+*Software architecture overview: Remote Module (ESP32-S2), MQTT communication layer, and Central Unit (Django + SQLite + Dashboard).*
 
 The software is divided into two main parts that communicate asynchronously through MQTT.
 
@@ -61,29 +63,29 @@ The software is divided into two main parts that communicate asynchronously thro
 - Reads digital inputs (door, window, status) and analog sensors (temperature via DHT11 or similar)
 - Controls relays and contactors via GPIO
 - Local fallback web server (SPIFFS) when the central unit is unavailable
-- Can run in Access Point or Station mode
+- Supports Access Point or Station mode
 
 ### Central Unit (Raspberry Pi)
 - **Django** web framework (Python) for the main application and REST endpoints
 - **SQLite** database for storing historical consumption, events, and configuration
 - MQTT client that receives data from remote modules and publishes commands
-- **Modbus RTU** over **RS485** to read real-time power, voltage, current and energy from the energy meter
-- Business logic for load management, scheduling and alarms
+- **Modbus RTU** over **RS485** to read real-time power, voltage, current, and energy from the energy meter
+- Business logic for load management, scheduling, and alarms
 - Touchscreen-friendly dashboard (HTML + CSS + JavaScript)
 
 ### Data Flow
 1. Sensors and energy meter → Remote Module / Central Unit
 2. Data is published via MQTT
-3. Django backend processes, stores and applies control logic
+3. Django backend processes, stores, and applies control logic
 4. Dashboard displays real-time values and historical charts
 5. Commands (on/off, setpoints, priorities) are sent back through MQTT to the remote modules
 
 ### Load Shedding & Control Logic
 The system implements intelligent load management with several strategies:
 
-- **Priority-based load shedding**: Each load (fans, units, pumps, etc.) has a configurable priority. When the total power exceeds a defined threshold, lower-priority loads are automatically switched off.
-- **Time-based scheduling**: Loads can be turned on/off according to daily/weekly schedules (e.g., reduce ventilation during night hours or weekends).
-- **Temperature & occupancy awareness**: Decisions can take into account temperature readings and door/window status (e.g., avoid cooling if windows are open).
+- **Priority-based load shedding**: Each load (fans, units, pumps, etc.) has a configurable priority. When total power exceeds a defined threshold, lower-priority loads are automatically switched off.
+- **Time-based scheduling**: Loads can be turned on/off according to daily or weekly schedules (e.g., reduce ventilation during night hours or weekends).
+- **Temperature and occupancy awareness**: Decisions can take into account temperature readings and door/window status (e.g., avoid cooling if windows are open).
 - **Threshold monitoring**: Real-time comparison of measured power against setpoints, with configurable hysteresis to avoid rapid cycling of contactors.
 - **Manual override**: Administrators can force loads on/off or change priorities through the dashboard.
 
@@ -92,11 +94,11 @@ The central database stores both configuration and historical data:
 
 - **Loads / Devices**: Name, priority, current state, associated remote module, type (fan, unit, etc.)
 - **Setpoints & Thresholds**: Maximum power, temperature limits, scheduling rules
-- **Historical Measurements**: Timestamped power, voltage, current, energy, temperature and sensor states
+- **Historical Measurements**: Timestamped power, voltage, current, energy, temperature, and sensor states
 - **Events & Alarms**: Contactor operations, threshold violations, communication errors, manual overrides
-- **Users / Roles**: Basic authentication for administrator vs operator access
+- **Users / Roles**: Basic authentication for administrator vs. operator access
 
-This allows later analysis of energy consumption patterns, number of operations of each contactor, and fault diagnosis.
+This structure supports later analysis of energy consumption patterns, number of operations of each contactor, and fault diagnosis.
 
 ### Dashboard
 The web interface (accessible locally on the Raspberry Pi touchscreen or remotely) provides:
@@ -105,9 +107,9 @@ The web interface (accessible locally on the Raspberry Pi touchscreen or remotel
 - **Control panel**: Change setpoints, priorities, enable/disable schedules, force loads on/off
 - **Historical charts**: Consumption over time, temperature trends, operation counters
 - **Alarm view**: Recent events and active warnings
-- **Configuration**: Add/edit remote modules, loads and scheduling rules
+- **Configuration**: Add/edit remote modules, loads, and scheduling rules
 
-The frontend uses HTML, CSS and JavaScript (with JSON data from Django views/API) and is optimized for touchscreen use.
+The frontend uses HTML, CSS, and JavaScript (with JSON data from Django views/API) and is optimized for touchscreen use.
 
 ### Key Technologies
 
@@ -121,13 +123,12 @@ The frontend uses HTML, CSS and JavaScript (with JSON data from Django views/API
 
 ## Main Advantages
 
-- **Cost-effective**: ESP32-S2 (~€12) vs traditional mini-PLC (~€100)
+- **Cost-effective**: ESP32-S2 (~€12) compared to traditional mini-PLC (~€100)
 - **Remote access**: No need for physical presence for simple adjustments or diagnostics
-- **Energy optimization**: Time-based scheduling, load shedding, temperature control, tariff-aware decisions
-- **Data-driven**: Historical consumption, number of contactor operations, sensor states
+- **Energy optimization**: Time-based scheduling, load shedding, temperature control, and tariff-aware decisions
+- **Data-driven**: Historical consumption records, contactor operation counts, and sensor states
 - **Scalable**: Easy to add more remote modules
-- **Ecological**: Reduces need for physical switches and LED panels
-
+- **Sustainable**: Reduces the need for physical switches and LED panels
 
 ## Configuration & Certificates
 
@@ -153,9 +154,9 @@ The `.env` file and any certificate files are listed in `.gitignore` and will no
 
 ## Project Status
 
-This repository documents the academic prototype developed for the master's thesis *"Sistemas de Apoio à Gestão de Energia de um Quadro AVAC"*.
+This repository documents the academic prototype developed for the master's thesis *"Energy Management Support Systems for an HVAC Board"*.
 
-The full thesis (Portuguese) is available upon request. The prototype was successfully tested and validated.
+The full thesis (originally written in Portuguese) is available upon request. The prototype was successfully tested and validated.
 
 ---
 
