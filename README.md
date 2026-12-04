@@ -143,8 +143,8 @@ The frontend uses HTML, CSS, and JavaScript (with JSON data from Django views/AP
    ```env
    CERT_PATH=/home/pi/certs/client.pem
    CERT_PASSWORD=your_real_password
-   MQTT_BROKER=192.168.1.100
-   MQTT_PORT=8883
+   MQTT_BROKER=your_mqtt_broker_ip_or_hostname
+   MQTT_PORT=your_mqtt_port
    ```
 
 3. Place your certificate files outside the repository (or in a `certs/` folder that is ignored by Git).
