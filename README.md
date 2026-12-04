@@ -73,6 +73,9 @@ The software is divided into two main parts that communicate asynchronously thro
 - Business logic for load management, scheduling, and alarms
 - Touchscreen-friendly dashboard (HTML + CSS + JavaScript)
 
+**Django source code for the central unit:**  
+[https://github.com/hcm1989/djangoProjectOgooueBackupV2](https://github.com/hcm1989/djangoProjectOgooueBackupV2)
+
 ### Data Flow
 1. Sensors and energy meter → Remote Module / Central Unit
 2. Data is published via MQTT
