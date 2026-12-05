@@ -24,6 +24,12 @@ The main goal is to make HVAC boards more energy-efficient, cost-effective, and 
 
 *Developed prototype of the energy management system installed in an HVAC electrical board.*
 
+## Demo Video
+
+[![Watch the system tests](https://img.youtube.com/vi/DJjtcLS2oaU/hqdefault.jpg)](https://www.youtube.com/watch?v=DJjtcLS2oaU)
+
+*Demonstration of the prototype tests: motor speed control with Fire Control Center, load activation/deactivation, smoke extraction, and maximum power control.*
+
 ## System Architecture
 
 The prototype consists of two main components that communicate over Wi-Fi using the MQTT protocol:
