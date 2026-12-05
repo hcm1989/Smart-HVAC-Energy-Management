@@ -65,6 +65,9 @@ The software is divided into two main parts that communicate asynchronously thro
 - Local fallback web server (SPIFFS) when the central unit is unavailable
 - Supports Access Point or Station mode
 
+**ESP32-S2 firmware source code:**  
+[https://github.com/hcm1989/ogooue_esp32_mqtt](https://github.com/hcm1989/ogooue_esp32_mqtt)
+
 ### Central Unit (Raspberry Pi)
 - **Django** web framework (Python) for the main application and REST endpoints
 - **SQLite** database for storing historical consumption, events, and configuration
